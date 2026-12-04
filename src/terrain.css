@@ -1,0 +1,302 @@
+.terrain-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  overflow: hidden;
+  border-radius: 0.9rem;
+  background: #153026;
+  color: #f2f8eb;
+}
+
+.terrain-stage {
+  position: relative;
+  isolation: isolate;
+}
+
+.terrain-art {
+  position: absolute;
+  inset: 0 0 0 34%;
+  margin: 0;
+  z-index: -1;
+}
+
+.terrain-drawing {
+  display: block;
+  width: 100%;
+  height: 100%;
+  mask-image: linear-gradient(to right, transparent 1%, #000 31%);
+}
+
+.terrain-art figcaption {
+  position: absolute;
+  inset: auto 1.1rem 0.55rem auto;
+  color: #c7dccb;
+  font-size: 0.75rem;
+}
+
+.terrain-axes {
+  fill: none;
+  stroke: #93bca3;
+  stroke-dasharray: 4 5;
+  opacity: 0.36;
+}
+
+.terrain-contours {
+  fill: none;
+  stroke: url("#terrain-line-light");
+  transition: opacity 0.24s ease;
+}
+
+.terrain-sweep {
+  fill: none;
+  stroke: url("#terrain-line-sweep");
+  stroke-width: 1.7;
+  opacity: 0;
+  animation: terrain-sweep 0.82s cubic-bezier(0.2, 0.7, 0.2, 1) 0.07s;
+}
+
+.terrain-locator-line {
+  fill: none;
+  stroke: #cdeca2;
+  stroke-width: 1.2;
+  stroke-dasharray: 1;
+  animation: terrain-locate 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both;
+}
+
+.terrain-locator-ring {
+  fill: none;
+  stroke: #d2eca2;
+  stroke-opacity: 0.72;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: terrain-locator 0.62s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both;
+  transition:
+    fill 0.22s ease,
+    stroke-width 0.22s ease;
+}
+
+.terrain-locator,
+.terrain-locator-lead {
+  fill: #d9f2ab;
+}
+
+.terrain-hero:has(.terrain-map-link:hover, .terrain-map-link:focus-visible) .terrain-locator-ring {
+  fill: #d9f2ab36;
+  stroke-width: 2.5;
+}
+
+@keyframes terrain-sweep {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  26% {
+    opacity: 0.96;
+  }
+  70% {
+    opacity: 0.83;
+  }
+  100% {
+    opacity: 0;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes terrain-locate {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes terrain-locator {
+  0% {
+    opacity: 0.2;
+    transform: scale(0.55);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.terrain-copy {
+  padding: 1.6rem 1.75rem 1.45rem;
+  max-width: 33rem;
+}
+
+.terrain-copy h1 {
+  max-width: 16ch;
+  font-size: 2.68rem;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.terrain-copy p {
+  color: #d2e3d5;
+  font-size: 1rem;
+  line-height: 1.4;
+  max-width: 37ch;
+  margin-top: 0.55rem;
+}
+
+.terrain-map-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.45rem;
+  margin-top: 0.88rem;
+  border-radius: 0.45rem;
+  padding: 0.5rem 0.8rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #183428;
+  background: #c6e898;
+  transition: background-color 0.16s ease;
+}
+
+.terrain-map-link:hover {
+  background: #daf5b0;
+}
+.terrain-map-link:focus-visible {
+  outline-color: #e4f7c7;
+}
+.terrain-map-link svg {
+  transition: transform 0.18s ease;
+}
+.terrain-map-link:is(:hover, :focus-visible) svg {
+  transform: translateY(-2px);
+}
+
+.terrain-context {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+  min-height: 2.74rem;
+  padding: 0.45rem 1.1rem 0.45rem 1.75rem;
+  border-top: 1px solid #456354;
+  background: #142d24;
+}
+
+.terrain-context-point {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.58rem;
+  color: #c7dccb;
+  font-size: 0.82rem;
+}
+
+.terrain-context-point svg {
+  color: #c6e898;
+  flex: none;
+}
+.terrain-context-point strong {
+  color: #f2f8eb;
+  font-weight: 650;
+}
+
+.terrain-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid #688172;
+  border-radius: 0.35rem;
+  color: #d8e6db;
+  font-size: 0.78rem;
+  line-height: 1.3;
+  font-weight: 650;
+}
+
+.terrain-status[data-tone="warning"] {
+  color: #ffe0a1;
+  border-color: #9c8050;
+  background: #493c28;
+}
+.terrain-status[data-tone="live"] {
+  color: #def6bb;
+  border-color: #87a779;
+  background: #294e37;
+}
+.terrain-status[data-tone="demo"] {
+  color: #e2edff;
+  border-color: #879bbc;
+  background: #2b3c51;
+}
+.terrain-status i {
+  width: 0.4rem;
+  height: 0.4rem;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+@media (max-width: 900px) {
+  .terrain-drawing {
+    opacity: 0.8;
+    mask-image: linear-gradient(to right, transparent 3%, #000 39%);
+  }
+}
+@media (max-width: 680px) {
+  .terrain-copy {
+    padding: 1.18rem 1.05rem 1.05rem;
+  }
+  .terrain-copy h1 {
+    font-size: 2rem;
+    max-width: 14ch;
+  }
+  .terrain-copy p {
+    font-size: 0.95rem;
+    max-width: 30ch;
+  }
+  .terrain-context {
+    padding: 0.55rem 0.85rem 0.55rem 1.05rem;
+  }
+  .terrain-art {
+    inset: 0 0 0 8%;
+  }
+  .terrain-drawing {
+    opacity: 0.56;
+    mask-image: linear-gradient(to right, transparent 9%, #000 57%);
+  }
+  .terrain-art figcaption {
+    inset: auto 0.6rem 0.42rem auto;
+  }
+}
+@media (max-width: 380px) {
+  .terrain-copy h1 {
+    font-size: 1.82rem;
+  }
+  .terrain-status {
+    font-size: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .terrain-sweep,
+  .terrain-locator-line,
+  .terrain-locator-ring {
+    animation: none;
+  }
+  .terrain-map-link:is(:hover, :focus-visible) svg {
+    transform: none;
+    transition: none;
+  }
+}
+html[data-reduce-motion="true"] :is(.terrain-sweep, .terrain-locator-line, .terrain-locator-ring) {
+  animation: none;
+}
+html[data-reduce-motion="true"] .terrain-map-link svg {
+  transform: none;
+}

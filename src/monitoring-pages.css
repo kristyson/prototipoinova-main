@@ -1,0 +1,219 @@
+/* Monitoring workspaces */
+.work-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.85rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 0.85rem;
+  padding: clamp(1rem, 2.1vw, 1.7rem);
+}
+.work-heading h1 {
+  font-size: clamp(1.8rem, 3vw, 2.42rem) !important;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+.work-heading p {
+  margin-top: 0.26rem;
+  color: var(--muted-foreground);
+}
+.work-heading .dash-button:disabled {
+  opacity: 0.53;
+  cursor: default;
+}
+.work-grid {
+  display: grid;
+  gap: 1rem;
+  align-items: start;
+}
+.work-map-grid {
+  grid-template-columns: minmax(0, 2.25fr) minmax(15rem, 1fr);
+}
+.work-sensor-grid {
+  grid-template-columns: minmax(16rem, 1fr) minmax(0, 1.65fr);
+}
+.work-map .leaflet-container {
+  background: #e1ebe2;
+}
+.work-map > div:nth-child(2) {
+  border-radius: 0 0 0.8rem 0.8rem;
+  border: 0;
+}
+.work-map .leaflet-tooltip {
+  color: #f3faef;
+  background: #18382b;
+  border-color: #18382b;
+  font: 600 0.8rem var(--font-sans);
+  box-shadow: none;
+  padding: 0.38rem 0.65rem;
+}
+.work-map .leaflet-tooltip-top::before {
+  border-top-color: #18382b;
+}
+.work-control {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  min-width: 0;
+  color: var(--muted-foreground);
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+.work-control select {
+  max-width: 100%;
+  min-width: 0;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 0.42rem;
+  background: var(--muted);
+  color: var(--foreground);
+}
+.work-context-body {
+  padding: 1.05rem;
+  animation: series-settle 0.25s ease-out;
+}
+.work-context-body h3 {
+  font-size: 1.03rem;
+  font-weight: 800;
+}
+.work-context-body p,
+.work-chart-context {
+  color: var(--muted-foreground);
+  font-size: 0.86rem;
+}
+.work-chart-context {
+  margin: 0.9rem 1rem 0;
+}
+.work-definition {
+  margin: 1rem 0 0.5rem;
+}
+.work-definition > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.56rem 0;
+  border-top: 1px solid var(--border);
+}
+.work-definition dt {
+  color: var(--muted-foreground);
+  font-size: 0.85rem;
+}
+.work-definition dd {
+  font-size: 0.88rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.work-channel-list {
+  padding: 0.45rem 0.6rem;
+  max-height: 31rem;
+  overflow: auto;
+}
+.work-channel-list li {
+  padding: 0.2rem 0;
+}
+.work-channel-list button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  width: 100%;
+  align-items: center;
+  gap: 0.68rem;
+  min-height: 4.3rem;
+  border: 1px solid transparent;
+  border-radius: 0.55rem;
+  padding: 0.6rem 0.6rem;
+  text-align: left;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease;
+  cursor: pointer;
+}
+.work-channel-list button svg {
+  color: var(--primary);
+}
+.work-channel-list button:hover {
+  background: var(--muted);
+}
+.work-channel-list button[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--primary);
+}
+.work-channel-list strong,
+.work-channel-list small {
+  display: block;
+}
+.work-channel-list small {
+  color: var(--muted-foreground);
+  font-size: 0.78rem;
+}
+.work-channel-value {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.work-chart .telemetry-tools label {
+  flex: 0 1 15rem;
+}
+.work-disclosure summary {
+  cursor: pointer;
+  padding: 0.9rem 1rem;
+  font-weight: 650;
+}
+.work-disclosure summary span {
+  color: var(--muted-foreground);
+  margin-left: 0.25rem;
+}
+.terrain-art { z-index: 1; pointer-events: none; }
+.terrain-caption {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.terrain-replay {
+  display: grid;
+  place-items: center;
+  border: 1px solid #6b8970;
+  border-radius: 0.38rem;
+  background: #17372a;
+  color: #def4b9;
+  width: 2.2rem;
+  height: 2.2rem;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+.terrain-replay:hover {
+  background: #345a43;
+}
+.terrain-replay:focus-visible {
+  outline-color: #def4b9;
+}
+.terrain-wave {
+  pointer-events: none;
+  fill: none;
+  stroke: #d7f8a7;
+  stroke-width: 1.9;
+}
+@media (max-width: 850px) {
+  .work-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .terrain-replay,
+  .terrain-wave {
+    display: none;
+  }
+  .work-context-body {
+    animation: none;
+  }
+}
+html[data-reduce-motion="true"] :is(.terrain-replay, .terrain-wave) {
+  display: none;
+}
+html[data-reduce-motion="true"] .work-context-body {
+  animation: none;
+}

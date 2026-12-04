@@ -1,0 +1,324 @@
+@import "tailwindcss" source(none);
+@import "./dashboard.css";
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system — ProTerra, tema claro e escala de risco semântica.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
+  --color-risk-low: var(--risk-low);
+  --color-risk-medium: var(--risk-medium);
+  --color-risk-high: var(--risk-high);
+  --color-risk-critical: var(--risk-critical);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --font-display: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+:root {
+  --radius: 0.63rem;
+  --background: #f3f6f0;
+  --foreground: #172b23;
+  --card: #fefffc;
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: #296346;
+  --primary-foreground: #f5faef;
+  --secondary: #eaf0e8;
+  --secondary-foreground: #233c30;
+  --muted: #edf2ec;
+  --muted-foreground: #53655b;
+  --accent: #e4f0df;
+  --accent-foreground: #1c412f;
+  --destructive: #a12b29;
+  --destructive-foreground: #fffaf9;
+  --border: #d9e3d9;
+  --input: #bfcfc3;
+  --ring: #397b57;
+  --surface: var(--card);
+  --surface-strong: var(--card);
+  --risk-low: #24643d;
+  --risk-medium: #826200;
+  --risk-high: #884812;
+  --risk-critical: #a12b29;
+  --chart-1: #296346;
+  --chart-2: #507936;
+  --chart-3: #286b75;
+  --chart-4: #94712b;
+  --chart-5: #a2482d;
+  --chart-6: #56518e;
+  --trial-before: #758d7a;
+  --trial-after: #378158;
+  --sidebar: #172c23;
+  --sidebar-foreground: #e7eee4;
+  --sidebar-primary: #bbdf8b;
+  --sidebar-primary-foreground: #183727;
+  --sidebar-accent: #263e31;
+  --sidebar-accent-foreground: #f4f9ef;
+  --sidebar-border: #365042;
+  --sidebar-ring: #bde284;
+  color-scheme: light;
+}
+
+.dark {
+  --background: #14231e;
+  --foreground: #edf5e9;
+  --card: #1e3028;
+  --primary: #b3d991;
+  --primary-foreground: #1b3424;
+  --secondary: #2a3d33;
+  --secondary-foreground: #e3eee2;
+  --muted: #293c32;
+  --muted-foreground: #bdcbbf;
+  --accent: #354d3d;
+  --accent-foreground: #f0f8ea;
+  --destructive: #ee8479;
+  --destructive-foreground: #29110f;
+  --border: #3c5448;
+  --input: #587165;
+  --ring: #b3d991;
+  --risk-low: #b3d991;
+  --risk-medium: #f4d48a;
+  --risk-high: #f8bc80;
+  --risk-critical: #f39487;
+  --chart-1: #b3d991;
+  --chart-2: #a8ce68;
+  --chart-3: #85cccf;
+  --chart-4: #f4d48a;
+  --chart-5: #e4ad8a;
+  --chart-6: #b8b7f1;
+  --trial-before: #7a9586;
+  --trial-after: #acdb89;
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+
+  ::selection {
+    color: var(--accent-foreground);
+    background: var(--accent);
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+@utility glass {
+  background: var(--surface);
+  border-color: var(--border);
+  box-shadow: none;
+}
+
+@utility glass-strong {
+  background: var(--surface-strong);
+}
+
+@utility pulse-dot {
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 9999px;
+    background: currentColor;
+    opacity: 0.35;
+    animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+}
+
+/* Destaque suave para blocos em situação de alerta */
+@utility alert-glow {
+  animation: alert-glow 2.6s ease-in-out infinite;
+}
+
+@keyframes alert-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 oklch(0.63 0.23 25 / 0%);
+  }
+  50% {
+    box-shadow: 0 0 0 4px oklch(0.63 0.23 25 / 14%);
+  }
+}
+
+/* Atualização discreta de leitura de sensor */
+@utility value-tick {
+  animation: value-tick 0.5s ease-out;
+}
+
+@keyframes value-tick {
+  from {
+    opacity: 0.45;
+    transform: translateY(-2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Leaflet em tema claro */
+.leaflet-container {
+  background: var(--background);
+  font-family: var(--font-sans);
+}
+.dark .leaflet-tile {
+  filter: brightness(0.62) invert(1) contrast(3) hue-rotate(200deg) saturate(0.35) brightness(0.75);
+}
+.leaflet-control-zoom a,
+.leaflet-bar a {
+  background: var(--card) !important;
+  color: var(--foreground) !important;
+  border-color: var(--border) !important;
+}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: var(--card);
+  color: var(--foreground);
+  border-radius: 12px;
+}
+.leaflet-control-attribution {
+  background: var(--surface-strong) !important;
+  color: var(--muted-foreground) !important;
+}
+
+html[data-font-scale="large"] {
+  font-size: 18px;
+}
+
+html[data-font-scale="largest"] {
+  font-size: 20px;
+}
+
+html:not(.dark)[data-high-contrast="true"] {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.12 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.12 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.12 0 0);
+  --muted-foreground: oklch(0.3 0 0);
+  --border: oklch(0.48 0 0);
+  --input: oklch(0.48 0 0);
+  --sidebar: oklch(0.96 0 0);
+  --sidebar-foreground: oklch(0.12 0 0);
+}
+
+html.dark[data-high-contrast="true"] {
+  --background: oklch(0.08 0 0);
+  --foreground: oklch(0.99 0 0);
+  --card: oklch(0.12 0 0);
+  --card-foreground: oklch(0.99 0 0);
+  --popover: oklch(0.12 0 0);
+  --popover-foreground: oklch(0.99 0 0);
+  --muted: oklch(0.2 0 0);
+  --muted-foreground: oklch(0.85 0 0);
+  --border: oklch(0.72 0 0);
+  --input: oklch(0.72 0 0);
+  --sidebar: oklch(0.1 0 0);
+  --sidebar-foreground: oklch(0.99 0 0);
+}
+
+html[data-high-contrast="true"] :focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 3px;
+}
+
+html[data-underline-links="true"] a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+html[data-spacious-spacing="true"] body {
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+}
+
+html[data-large-targets="true"] :is(button, [role="switch"], select, input) {
+  min-height: 44px;
+}
+
+html[data-reduce-motion="true"] *,
+html[data-reduce-motion="true"] *::before,
+html[data-reduce-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  scroll-behavior: auto !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
